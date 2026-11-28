@@ -1,0 +1,38 @@
+{
+  "name": "spicy-lyrics",
+  "displayName": "Spicy Lyrics by @m9xvii",
+  "version": "5.0.0",
+  "description": "Spicy Lyrics provider by @m9xvii.",
+  "author": "@m9xvii",
+  "icon": "icon.png",
+  "type": ["lyrics_provider"],
+  "minAppVersion": "4.5.1",
+  "permissions": {
+    "network": [
+      "spicy-proxy.zxcmonpip.workers.dev",
+      "api.deezer.com"
+    ],
+    "allowHttp": false,
+    "storage": true
+  },
+  "settings": [
+    {
+      "key": "spicy_key",
+      "label": "Spicy Lyrics Key (Optional)",
+      "type": "string",
+      "secret": true,
+      "description": "Leave blank to use default. Or get your own at developers.spicylyrics.org."
+    }
+  ],
+  "serviceHealth": [
+    {
+      "id": "spicy-proxy",
+      "label": "Spicy Proxy by @m9xvii",
+      "url": "https://spicy-proxy.zxcmonpip.workers.dev/health",
+      "method": "GET",
+      "timeoutMs": 3000,
+      "cacheTtlSeconds": 60,
+      "required": true
+    }
+  ]
+}
